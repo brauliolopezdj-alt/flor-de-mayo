@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor de Mayo | Boutique Floral</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Georgia', serif; 
+            background-color: #fff0f3; 
+            margin: 0; 
+            color: #5d4037;
+            overflow-x: hidden;
+        }
+
+        /* HEADER ROSA MARCADO */
+        header {
+            background-color: #f8bbd0;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid #f06292;
+        }
+
+        .logo { font-size: 30px; color: #880e4f; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* BANNER CON MOVIMIENTO */
+        .hero-container {
+            width: 100%; height: 280px; overflow: hidden; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            animation: zoomLento 20s infinite alternate;
+        }
+
+        @keyframes zoomLento { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        .hero-text {
+            position: relative; z-index: 2; background: rgba(255, 255, 255, 0.9);
+            padding: 20px; border-radius: 15px; border: 1px solid #f8bbd0; text-align: center;
+        }
+
+        .contenedor {
+            max-width: 1100px; margin: 0 auto; padding: 40px 20px;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;
+        }
+
+        .tarjeta-flor {
+            background: white; width: 280px; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.1); transition: 0.4s;
+        }
+
+        .img-placeholder {
+            width: 100%; height: 200px; background-color: #fce4ec;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; color: #d81b60;
+        }
+
+        .img-placeholder span { font-size: 13px; margin-top: 10px; font-style: italic; opacity: 0.7; }
+        .info-flor { padding: 20px; text-align: center; }
+        .precio { color: #d81b60; font-size: 22px; font-weight: bold; }
+
+        .btn-comprar {
+            background-color: #d81b60; color: white; border: none; padding: 14px 25px;
+            border-radius: 50px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px;
+        }
+
+        /* SECCIÓN PERSONALIZADOS */
+        .personalizados {
+            background-color: #880e4f;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-diseno {
+            background-color: white;
+            color: #880e4f;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-diseno:hover { background-color: #f8bbd0; transform: scale(1.05); }
+
+        .seccion-regalo { background: #fce4ec; padding: 50px 20px; text-align: center; }
+        .caja-dedicatoria { max-width: 500px; margin: 20px auto; background: white; border: 2px dashed #f06292; padding: 20px; border-radius: 15px; }
+
+        /* BOTÓN WHATSAPP */
+        .btn-whatsapp {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #d81b60; color: white; width: 65px; height: 65px; border-radius: 50%;
+            text-align: center; line-height: 65px; font-size: 30px;
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.4);
+            z-index: 1000; text-decoration: none; transition: 0.3s;
+        }
+        .btn-whatsapp:hover { transform: scale(1.1); background-color: #25d366; }
+
+        @media (max-width: 600px) { .tarjeta-flor { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fas fa-heart"></i> Flor de Mayo</div>
+    <p style="color: #880e4f; font-weight: bold;">Elegancia que se siente</p>
+</header>
+
+<div class="hero-container">
+    <div class="hero-bg"></div>
+    <div class="hero-text">
+        <h1 style="margin:0; font-size: 20px;">Flores frescas a tu puerta</h1>
+    </div>
+</div>
+
+<div class="contenedor">
+    <!-- PRODUCTO 1 -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder"><i class="fas fa-spa fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>Ramo Amor Eterno</h3>
+            <p class="precio">$450.00</p>
+            <button class="btn-comprar" onclick="enviarWhatsApp('Ramo Amor Eterno')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTO 2 -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder" style="background-color: #fff9c4; color: #fbc02d;"><i class="fas fa-sun fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>Girasoles Premium</h3>
+            <p class="precio">$380.00</p>
+            <button class="btn-comprar" style="background-color: #fbc02d;" onclick="enviarWhatsApp('Girasoles Premium')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTO 3 -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder" style="background-color: #e8f5e9; color: #43a047;"><i class="fas fa-leaf fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>Caja de Orquídeas</h3>
+            <p class="precio">$720.00</p>
+            <button class="btn-comprar" style="background-color: #43a047;" onclick="enviarWhatsApp('Caja de Orquídeas')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTO 4 (NUEVO) -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder" style="background-color: #ffebee; color: #e91e63;"><i class="fas fa-rose fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>100 Rosas Rojas</h3>
+            <p class="precio">$1,200.00</p>
+            <button class="btn-comprar" style="background-color: #e91e63;" onclick="enviarWhatsApp('100 Rosas Rojas')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTO 5 (NUEVO) -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder" style="background-color: #f3e5f5; color: #9c27b0;"><i class="fas fa-seedling fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>Tulipanes Holandeses</h3>
+            <p class="precio">$550.00</p>
+            <button class="btn-comprar" style="background-color: #9c27b0;" onclick="enviarWhatsApp('Tulipanes Holandeses')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTO 6 (NUEVO) -->
+    <div class="tarjeta-flor">
+        <div class="img-placeholder" style="background-color: #fff3e0; color: #ff9800;"><i class="fas fa-gift fa-3x"></i><span>(Tus Fotos Aquí)</span></div>
+        <div class="info-flor">
+            <h3>Caja Luxury Mixta</h3>
+            <p class="precio">$890.00</p>
+            <button class="btn-comprar" style="background-color: #ff9800;" onclick="enviarWhatsApp('Caja Luxury Mixta')">Pedir por WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- SECCIÓN DISEÑOS PERSONALIZADOS -->
+<section class="personalizados">
+    <h2><i class="fas fa-magic"></i> ¿Buscas algo único?</h2>
+    <p>Creamos diseños personalizados basados en tus gustos y presupuesto.</p>
+    <button class="btn-diseno" onclick="enviarWhatsApp('Diseño Personalizado')">¡Quiero un diseño a medida!</button>
+</section>
+
+<section class="seccion-regalo">
+    <h3><i class="fas fa-pen-fancy"></i> Personaliza tu Tarjeta</h3>
+    <div class="caja-dedicatoria">
+        <textarea id="mensajeDedicatoria" placeholder="Escribe aquí tu dedicatoria..." style="width:100%; height:80px; border:none; outline:none; font-family:serif; font-size: 16px; background: transparent;"></textarea>
+    </div>
+</section>
+
+<a href="https://wa.me/5215643748587" class="btn-whatsapp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer style="text-align:center; padding: 30px; color: #ad8a81;">
+    <p>&copy; 2026 Flor de Mayo Boutique | Braulio Design</p>
+</footer>
+
+<script>
+    function enviarWhatsApp(producto) {
+        let dedicatoria = document.getElementById("mensajeDedicatoria").value;
+        let num = "5215643748587"; // RECUERDA PONER TU NÚMERO
+        
+        let texto = "¡Hola! Me gustaría pedir información sobre: *" + producto + "*.";
+        if(dedicatoria !== "" && producto !== 'Diseño Personalizado') {
+            texto += " La dedicatoria es: _" + dedicatoria + "_";
+        } else if (producto === 'Diseño Personalizado') {
+            texto = "¡Hola! Me interesa un *Diseño Personalizado* para un regalo especial. ¿Me podrías asesorar?";
+        }
+
+        window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(texto));
+    }
+</script>
+
+</body>
+</html>
